@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+/* ============ Design Tokens ============ */
+:root {
+  color-scheme: light;
+  --surface-1: #fcfcfb;
+  --page: #f9f9f7;
+  --ink-1: #0b0b0b;
+  --ink-2: #52514e;
+  --ink-3: #898781;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --ring: rgba(11, 11, 11, 0.10);
+  --blue: #2a78d6;
+  --aqi-good: #00915a;
+  --aqi-sat: #6fa32a;
+  --aqi-mod: #d9a400;
+  --aqi-poor: #e07b28;
+  --aqi-vpoor: #d03b3b;
+  --aqi-sev: #8f2325;
+  --tipbg: #0b0b0b;
+  --tipfg: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface-1: #1a1a19;
+    --page: #0d0d0d;
+    --ink-1: #ffffff;
+    --ink-2: #c3c2b7;
+    --ink-3: #898781;
+    --grid: #2c2c2a;
+    --axis: #383835;
+    --ring: rgba(255, 255, 255, 0.10);
+    --blue: #3987e5;
+    --aqi-good: #0fb573;
+    --aqi-sat: #8ab84a;
+    --aqi-mod: #e0ac14;
+    --aqi-poor: #ec8b4a;
+    --aqi-vpoor: #e66767;
+    --aqi-sev: #c05a5a;
+    --tipbg: #f3f2ee;
+    --tipfg: #111;
+  }
+}
+
+/* ============ Base ============ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--page);
+  color: var(--ink-1);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 20px 22px 40px;
+}
+
+.wrap { max-width: 1180px; margin: 0 auto; }
+
+/* ============ Header ============ */
+header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+h1 { font-size: 21px; font-weight: 650; letter-spacing: -0.2px; }
+.sub { color: var(--ink-2); font-size: 13px; margin: 2px 0 14px; }
+
+/* ============ Filter bar ============ */
+.filters {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  margin: 0 0 16px; position: sticky; top: 0;
+  background: var(--page); padding: 8px 0; z-index: 5;
+}
+select.chip {
+  appearance: none; -webkit-appearance: none; font: inherit;
+  font-size: 12.5px; color: var(--ink-1); background: var(--surface-1);
+  border: 1px solid var(--ring); border-radius: 99px;
+  padding: 6px 26px 6px 13px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%23898781'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+}
+.chip {
+  font-size: 12.5px; color: var(--ink-2); background: var(--surface-1);
+  border: 1px solid var(--ring); border-radius: 99px;
+  padding: 6px 13px; cursor: pointer; user-select: none;
+}
+.chip.on {
+  color: var(--page); background: var(--ink-1);
+  border-color: var(--ink-1); font-weight: 600;
+}
+.chip.reset { color: var(--ink-3); }
+
+/* ============ KPIs ============ */
+.kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 14px; }
+.card {
+  background: var(--surface-1); border: 1px solid var(--ring);
+  border-radius: 12px; padding: 14px 16px;
+}
+.kpi .lbl { font-size: 12px; color: var(--ink-2); margin-bottom: 6px; }
+.kpi .val { font-size: 26px; font-weight: 650; letter-spacing: -0.5px; line-height: 1.05; }
+.kpi .val .unit { font-size: 13px; font-weight: 500; color: var(--ink-3); margin-left: 2px; }
+.kpi .sub2 { font-size: 12px; color: var(--ink-3); margin-top: 5px; }
+
+/* ============ Section headings ============ */
+h2 { font-size: 13.5px; font-weight: 650; margin: 20px 0 10px; }
+h2 .h2sub { font-weight: 400; color: var(--ink-3); font-size: 12px; margin-left: 8px; }
+
+/* ============ Snapshot grid ============ */
+.snap { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.st {
+  background: var(--surface-1); border: 1px solid var(--ring);
+  border-radius: 12px; padding: 11px 13px;
+  border-top: 3px solid var(--axis); cursor: pointer;
+  transition: transform 0.08s;
+}
+.st:hover { transform: translateY(-1px); }
+.st .nm { font-size: 12.5px; font-weight: 600; }
+.st .aq { font-size: 22px; font-weight: 650; margin: 3px 0 1px; }
+.st .ct { font-size: 11px; font-weight: 600; }
+.st .pm { font-size: 11px; color: var(--ink-3); margin-top: 4px; }
+
+/* ============ Panel layouts ============ */
+.grid2 { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; }
+.grid2b { display: grid; grid-template-columns: 2fr 3fr; gap: 12px; margin-top: 12px; }
+.panel h3 { font-size: 13px; font-weight: 650; margin-bottom: 2px; }
+.panel .ps { font-size: 11.5px; color: var(--ink-3); margin-bottom: 10px; }
+svg text { font-family: inherit; }
+
+/* ============ Legend ============ */
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; color: var(--ink-2); margin-top: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+/* ============ Tooltip ============ */
+.tip {
+  position: fixed; pointer-events: none;
+  background: var(--tipbg); color: var(--tipfg);
+  font-size: 11.5px; border-radius: 7px;
+  padding: 6px 9px; opacity: 0; transition: opacity 0.12s;
+  z-index: 9; max-width: 230px; line-height: 1.45;
+}
+
+/* ============ Pollutant tiles ============ */
+.polls { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 12px; }
+.poll { cursor: pointer; border: 1px solid var(--ring); }
+.poll.on { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+.poll .lbl { font-size: 11.5px; color: var(--ink-2); }
+.poll .val { font-size: 18px; font-weight: 650; margin-top: 3px; }
+.poll .val .unit { font-size: 10.5px; color: var(--ink-3); font-weight: 500; }
+
+/* ============ Empty state ============ */
+.empty { color: var(--ink-3); font-size: 12.5px; padding: 24px 0; text-align: center; }
+
+/* ============ Footer ============ */
+footer {
+  margin-top: 22px; font-size: 11.5px; color: var(--ink-3);
+  border-top: 1px solid var(--grid); padding-top: 12px; line-height: 1.6;
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 900px) {
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .snap { grid-template-columns: repeat(2, 1fr); }
+  .grid2, .grid2b { grid-template-columns: 1fr; }
+  .polls { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ============ Leaflet overrides ============ */
+.leaflet-container {
+  height: 300px;
+  width: 100%;
+  border-radius: 10px;
+  background-color: var(--surface-1) !important;
+  font-family: inherit;
+  z-index: 1; /* Stay under sticky filter bar */
+}
+.leaflet-tooltip.perm-label {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--ink-2);
+  font-weight: 600;
+  font-size: 10.5px;
+  padding: 0;
+  margin-left: 4px;
+}
+.leaflet-tooltip.perm-label::before { display: none; }
+.leaflet-control-attribution {
+  background: transparent !important;
+  color: var(--ink-3) !important;
+  font-size: 9px !important;
+  text-shadow: 0 1px 0 var(--page);
+}
+.leaflet-control-attribution a {
+  color: var(--ink-3) !important;
+}
+.leaflet-control-zoom a {
+  color: var(--ink-2) !important;
+  background: var(--surface-1) !important;
+  border-color: var(--ring) !important;
+}
