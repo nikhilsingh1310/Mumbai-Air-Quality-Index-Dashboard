@@ -2,8 +2,9 @@
 
 A React + Vite + TypeScript dashboard visualizing air quality and weather data for the Mumbai Metropolitan Region. 
 
-![Dashboard screenshot placeholder](public/data/screenshot.png)
-
+![Dashboard Top Half](public/dashboard-top.png)
+<br>
+![Dashboard Bottom Half](public/dashboard-bottom.png)
 ## Overview
 This is a production-ready rewrite of a single-file prototype, maintaining 1:1 visual parity while migrating to a modern, typed React architecture.
 
