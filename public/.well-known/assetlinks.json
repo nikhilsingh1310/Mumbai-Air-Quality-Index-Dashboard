@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.nikhilsingh.mumbaiaqi",
+        "sha256_cert_fingerprints": ["D1:30:F6:76:6A:35:4F:76:2A:A3:E4:92:0D:3B:47:95:5B:38:08:14:E4:EB:26:FD:72:D6:C3:6E:CB:F7:F6:88"]
+      }
+    }]
